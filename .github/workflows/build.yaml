@@ -20,12 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -36,9 +36,9 @@ jobs:
 
       - name: Update README SVGs
         env:
-          # Optional secret ACCESS_TOKEN (a personal access token) also counts private repos.
-          # Without it, the built-in workflow token is used and only public data is counted.
-          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
+          # Repository secret ACCESS_TOKEN = a fine-grained personal access token (see README notes).
+          # Without it the run still succeeds: uptime is refreshed and the last known stats are kept.
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
           USER_NAME: ${{ secrets.USER_NAME || github.repository_owner }}
         run: python today.py
 

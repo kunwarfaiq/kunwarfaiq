@@ -58,7 +58,7 @@ CONTACT = [
 # =============================================================================
 
 USER_NAME = os.environ.get("USER_NAME") or "kunwarfaiq"
-ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN") or ""
 HEADERS = {"authorization": "token " + ACCESS_TOKEN}
 QUERY_COUNT = {k: 0 for k in ("user_getter", "follower_getter", "graph_repos_stars", "recursive_loc", "loc_query")}
 OWNER_ID = None
