@@ -1,31 +1,71 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="918" height="496" viewBox="0 0 918 496">
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="985px" height="530px" font-size="16px">
 <style>
-  .m { font: 14px "Consolas","Courier New",monospace; fill: #24292f; }
-  .a { font: 9px "Consolas","Courier New",monospace; }
+@font-face {
+src: local('Consolas'), local('Consolas Bold');
+font-family: 'ConsolasFallback';
+font-display: swap;
+-webkit-size-adjust: 109%;
+size-adjust: 109%;
+}
+.key {fill: #953800;}
+.value {fill: #0a3069;}
+.addColor {fill: #1a7f37;}
+.delColor {fill: #cf222e;}
+.cc {fill: #c2cfde;}
+text, tspan {white-space: pre;}
 </style>
-<rect width="100%" height="100%" rx="15" fill="#f6f8fa"/>
-<text x="20" y="34" class="a" fill="#57606a" xml:space="preserve"><tspan x="20" dy="0" textLength="183.6" lengthAdjust="spacing">                               ###</tspan><tspan x="20" dy="12" textLength="226.8" lengthAdjust="spacing">                      ###**%%%@%%###******</tspan><tspan x="20" dy="12" textLength="243.0" lengthAdjust="spacing">                    **##%%@@##%%%###*#%%####*</tspan><tspan x="20" dy="12" textLength="248.4" lengthAdjust="spacing">                 +@%*#%%@@%%%%%%%%%%##%%%##%%%</tspan><tspan x="20" dy="12" textLength="264.6" lengthAdjust="spacing">                #%%%#%%%%%%%%%%%%%%%%@%%%#*#%%%%%</tspan><tspan x="20" dy="12" textLength="275.4" lengthAdjust="spacing">              *#%%%%%%@@@@@@@@@@@@@@@@@%%%###%#####</tspan><tspan x="20" dy="12" textLength="280.8" lengthAdjust="spacing">             #%%%%%@@@@@%%##########%@@@@@@%%%%%%%##</tspan><tspan x="20" dy="12" textLength="291.6" lengthAdjust="spacing">           +#%%##%@@#*+==--         -==++*#@@@@%%@@%**</tspan><tspan x="20" dy="12" textLength="297.0" lengthAdjust="spacing">          #*%%%#%@%+==                   -==+#@@@%%%%%+</tspan><tspan x="20" dy="12" textLength="297.0" lengthAdjust="spacing">          *#%%%%@#+=                        -=+%@@%%@%+</tspan><tspan x="20" dy="12" textLength="291.6" lengthAdjust="spacing">          *#%%%@%+=                           -=*@@%%%</tspan><tspan x="20" dy="12" textLength="291.6" lengthAdjust="spacing">          %%%%@%+-     --                 --    =*@@%@</tspan><tspan x="20" dy="12" textLength="291.6" lengthAdjust="spacing">           #%@%=  =+**###*++==-    -==+*##***++  =%@@@</tspan><tspan x="20" dy="12" textLength="286.2" lengthAdjust="spacing">           @%@#- =**+++*#%%%%#*=  =*#%%%#*+===+= -#@@</tspan><tspan x="20" dy="12" textLength="286.2" lengthAdjust="spacing">           *@@# -=+++++***##*##=  =*#%#*#**++*++- #@=</tspan><tspan x="20" dy="12" textLength="280.8" lengthAdjust="spacing">            *#* -+*###*#%**##**=   -+**###**#*+=  *+</tspan><tspan x="20" dy="12" textLength="280.8" lengthAdjust="spacing">            =+*  -=+++++++=-===        -===--     +=</tspan><tspan x="20" dy="12" textLength="280.8" lengthAdjust="spacing">           +*#*               --                 -++</tspan><tspan x="20" dy="12" textLength="280.8" lengthAdjust="spacing">            +**=          =++*#*++**+           -==-</tspan><tspan x="20" dy="12" textLength="275.4" lengthAdjust="spacing">            -=++===--   -=++*%%%##%%*-  --    -==+=</tspan><tspan x="20" dy="12" textLength="280.8" lengthAdjust="spacing">            +=++++++====*#####%%**#*######+--=++**+=</tspan><tspan x="20" dy="12" textLength="270.0" lengthAdjust="spacing">               +++***++#@%%####*++****##%%*=+**#*#</tspan><tspan x="20" dy="12" textLength="264.6" lengthAdjust="spacing">               *+*******####**+===  ==+++*==*##*#</tspan><tspan x="20" dy="12" textLength="264.6" lengthAdjust="spacing">                *****#*+===+++*******=   -=+#####</tspan><tspan x="20" dy="12" textLength="264.6" lengthAdjust="spacing">                 #%#####*+==--=+===== --=+*###%#*</tspan><tspan x="20" dy="12" textLength="302.4" lengthAdjust="spacing">                ==%@%#%%@%#*+*#**##*++++*#%%%@#*=*#**#%#</tspan><tspan x="20" dy="12" textLength="318.6" lengthAdjust="spacing">            #%%-*# *%@%%@@@@@@@@@@@@@@@@@@%@@++*++*##***##*</tspan><tspan x="20" dy="12" textLength="351.0" lengthAdjust="spacing">    #*+==+#%%@*-%@+ *#@@@%%@@@%@%%%@@@@%@@%*==%*+**#%#**%%#******</tspan><tspan x="20" dy="12" textLength="351.0" lengthAdjust="spacing">**+=+**+-#%%%@*=%%@*-+*#%@@@@@@@%%%%@@@@%*+--##++***##*#%%#**#*##</tspan><tspan x="20" dy="12" textLength="351.0" lengthAdjust="spacing">**######*+%%%@*=%%%@*==+**#%%%@@@@@@@@#*+= -#%******##*####******</tspan><tspan x="20" dy="12" textLength="351.0" lengthAdjust="spacing">**###*###=#@%@*=#%%%@#+==++**####%%%#*+=  =*%******###*%##*******</tspan><tspan x="20" dy="12" textLength="351.0" lengthAdjust="spacing">++*#***##+#@%@*-*###%%#*+===+++***++==-  =*%#******##*#%%#*##****</tspan><tspan x="20" dy="12" textLength="351.0" lengthAdjust="spacing">*+*#***##+*@%%*+###*#####+====+++===--  =###%%%%#**##*###**##****</tspan><tspan x="20" dy="12" textLength="351.0" lengthAdjust="spacing">#*+*#**##+*%%%*@@@@#*#*###*========-  -+###@@@@@@%###*#%#*###****</tspan></text>
-<text x="407" y="34" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#0550ae" font-weight="bold">faiq@kunwarfaiq</tspan><tspan fill="#a0a7b0"> ------------------------------------------</tspan></text>
-<text x="407" y="53" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Name</tspan><tspan fill="#a0a7b0"> ................................... </tspan><tspan fill="#0a3069">Kunwar Faiq Azeem</tspan></text>
-<text x="407" y="72" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Uni</tspan><tspan fill="#a0a7b0"> ........................ </tspan><tspan fill="#0a3069">DHA Suffa University, Karachi</tspan></text>
-<text x="407" y="91" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Degree</tspan><tspan fill="#a0a7b0"> .................... </tspan><tspan fill="#0a3069">BS Data Science, class of 2027</tspan></text>
-<text x="407" y="110" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">CGPA</tspan><tspan fill="#a0a7b0"> ......................................... </tspan><tspan fill="#0a3069">3.43 / 4.00</tspan></text>
-<text x="407" y="129" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Focus</tspan><tspan fill="#a0a7b0"> ............ </tspan><tspan fill="#0a3069">NLP, Distributed Systems, Deep Learning</tspan></text>
-<text x="407" y="148" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Role</tspan><tspan fill="#a0a7b0"> ......................... </tspan><tspan fill="#0a3069">Head of Media &amp; Design, ACM</tspan></text>
-<text x="407" y="167" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Hackathon</tspan><tspan fill="#a0a7b0"> ........................ </tspan><tspan fill="#0a3069">Google Antigravity 2026</tspan></text>
-<text x="407" y="186" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Looking for</tspan><tspan fill="#a0a7b0"> ........... </tspan><tspan fill="#0a3069">AI Engineer / Data Scientist roles</tspan></text>
-<text x="407" y="213" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#0550ae" font-weight="bold">- Stack </tspan><tspan fill="#a0a7b0">--------------------------------------------------</tspan></text>
-<text x="407" y="232" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Languages</tspan><tspan fill="#a0a7b0"> .................................... </tspan><tspan fill="#0a3069">Python, SQL</tspan></text>
-<text x="407" y="251" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Libraries</tspan><tspan fill="#a0a7b0"> .................. </tspan><tspan fill="#0a3069">PyTorch, scikit-learn, pandas</tspan></text>
-<text x="407" y="270" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Tools</tspan><tspan fill="#a0a7b0"> ................................. </tspan><tspan fill="#0a3069">Git, Docker, Linux</tspan></text>
-<text x="407" y="297" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#0550ae" font-weight="bold">- Contact </tspan><tspan fill="#a0a7b0">------------------------------------------------</tspan></text>
-<text x="407" y="316" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">GitHub</tspan><tspan fill="#a0a7b0"> ............................. </tspan><tspan fill="#0a3069">github.com/kunwarfaiq</tspan></text>
-<text x="407" y="335" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">LinkedIn</tspan><tspan fill="#a0a7b0"> ...................... </tspan><tspan fill="#0a3069">linkedin.com/in/kunwarfaiq</tspan></text>
-<text x="407" y="362" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#0550ae" font-weight="bold">- GitHub Stats </tspan><tspan fill="#a0a7b0">-------------------------------------------</tspan></text>
-<text x="407" y="381" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Repos</tspan><tspan fill="#a0a7b0"> ................................................. </tspan><tspan fill="#0a3069">--</tspan></text>
-<text x="407" y="400" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Stars</tspan><tspan fill="#a0a7b0"> ................................................. </tspan><tspan fill="#0a3069">--</tspan></text>
-<text x="407" y="419" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Commits</tspan><tspan fill="#a0a7b0"> ............................................... </tspan><tspan fill="#0a3069">--</tspan></text>
-<text x="407" y="438" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Followers</tspan><tspan fill="#a0a7b0"> ............................................. </tspan><tspan fill="#0a3069">--</tspan></text>
-<text x="407" y="457" class="m" xml:space="preserve" textLength="487.2" lengthAdjust="spacing"><tspan fill="#953800">Lines of code</tspan><tspan fill="#a0a7b0"> ......................................... </tspan><tspan fill="#0a3069">--</tspan></text>
+<rect width="985px" height="530px" fill="#f6f8fa" rx="15"/>
+<text x="15" y="30" fill="#24292f" class="ascii">
+<tspan x="15" y="30">                 ,_`,</tspan>
+<tspan x="15" y="50">           /r;.!;$@$l||l\\</tspan>
+<tspan x="15" y="70">         /lM@@@@&amp;@@gT$@$$@$\</tspan>
+<tspan x="15" y="90">        |$@@@@@@$$@@@@@@$$@@@l</tspan>
+<tspan x="15" y="110">      r|g@@@@TFiLFl||$@&amp;@$@$@$\</tspan>
+<tspan x="15" y="130">     ||M@@T/             L$@@gl|</tspan>
+<tspan x="15" y="150">     |&amp;$@$/                !@@@|</tspan>
+<tspan x="15" y="170">     !$g@/               ,  '$@!</tspan>
+<tspan x="15" y="190">      $@!|:l$$$$$|'';F$$MlF||$g</tspan>
+<tspan x="15" y="210">      !g||L@$g@$$$/\$@@$$g@L|Ml</tspan>
+<tspan x="15" y="230">        |!!l&amp;$|ll|!|L!|Ll!/r\i</tspan>
+<tspan x="15" y="250">        |      !|L\r/,\     /!</tspan>
+<tspan x="15" y="270">        '      |i@@@$!      :|</tspan>
+<tspan x="15" y="290">        ||L  /$&amp;$$liM@@@; /|$</tspan>
+<tspan x="15" y="310">        |$&amp;li|Tl;r`_\,,\r/$$@</tspan>
+<tspan x="15" y="330">         |@Ml|   \||'|  ||@$</tspan>
+<tspan x="15" y="350">       r,/;@M$|\`/:'\.`/|$@|;l'''L</tspan>
+<tspan x="15" y="370"> .``,,Lgr$|\lg@$gg$@@g$@@/|l|l$lL@|'''</tspan>
+<tspan x="15" y="390">L:|FLLg@|l@\|Ll$@@gg@$$lr|||:|$i&amp;$F&amp;M$</tspan>
+<tspan x="15" y="410">l$$gL!g@|!@&amp;\  \l$$$M|r  /l!;;@l$&amp;L$$@</tspan>
+<tspan x="15" y="430">|$@$l|gM!||$$L   :'!,   ;li!l'$:@;$MlT</tspan>
+<tspan x="15" y="450">|L@$$|@$l$@;LL|       /;$@gg$$|L&amp;|@&amp;&amp;&amp;</tspan>
+<tspan x="15" y="470">Ml&amp;$l|Mg$$$gl|!      /iT@giT$@!$||$Fl&amp;</tspan>
+<tspan x="15" y="490">@&amp;l$@!LlLF'&amp;$g@$\\  /l&amp;@@!|L$|:@|L$|@F</tspan>
+<tspan x="15" y="510">@$l$l`!|:|||;&amp;@@$$L'$@$$|';|M||$;lLi@l</tspan>
+</text>
+<text x="390" y="30" fill="#24292f">
+<tspan x="390" y="30">faiq@kunwarfaiq</tspan> -————————————————————————————————————————-—-
+<tspan x="390" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ........................................... </tspan><tspan class="value">Windows 10</tspan>
+<tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">23 years, 0 months, 17 days</tspan>
+<tspan x="390" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">DHA Suffa University, Karachi</tspan>
+<tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> ................... </tspan><tspan class="value">BS Data Science, class of 2027</tspan>
+<tspan x="390" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ...................................... </tspan><tspan class="value">VSCode, Cursor</tspan>
+<tspan x="390" y="150" class="cc">. </tspan>
+<tspan x="390" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">Python, TypeScript, JavaScript</tspan>
+<tspan x="390" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> ......... </tspan><tspan class="value">HTML, CSS, Shell, YAML, JSON</tspan>
+<tspan x="390" y="210" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Real</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">English, Urdu</tspan>
+<tspan x="390" y="230" class="cc">. </tspan>
+<tspan x="390" y="250" class="cc">. </tspan><tspan class="key">Focus</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">NLP, Distributed Systems, Deep Learning</tspan>
+<tspan x="390" y="270" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">Head of Media &amp; Design, ACM</tspan>
+<tspan x="390" y="310">- Contact</tspan> -——————————————————————————————————————————————-—-
+<tspan x="390" y="330" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ..................................... </tspan><tspan class="value">kunwarfaiq</tspan>
+<tspan x="390" y="350" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> ....................................... </tspan><tspan class="value">kunwarfaiq</tspan>
+<tspan x="390" y="370" class="cc">. </tspan><tspan class="key">Looking For</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">AI Engineer / Data Scientist roles</tspan>
+<tspan x="390" y="390" class="cc">. </tspan>
+<tspan x="390" y="410" class="cc">. </tspan>
+<tspan x="390" y="450">- GitHub Stats</tspan> -—————————————————————————————————————————-—-
+<tspan x="390" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> ..... </tspan><tspan class="value">15</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">16</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">0</tspan>
+<tspan x="390" y="490" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">902</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ......... </tspan><tspan class="value">0</tspan>
+<tspan x="390" y="510" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">351,665</tspan> ( <tspan class="addColor">353,203</tspan><tspan class="addColor">++</tspan>, <tspan class="delColor">1,538</tspan><tspan class="delColor">--</tspan> )
+</text>
 </svg>

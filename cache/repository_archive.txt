@@ -1,0 +1,7 @@
+This is an archive of deleted repositories you contributed to (optional).
+Their stats are added to the card on top of your live repositories.
+
+repository (hashed)  total commits  my commits  LOC added by me  LOC deleted by me
+Add one line per deleted repository, e.g.:
+<sha256 of "owner/repo"> <total commits> <my commits> <lines added> <lines deleted>
+____________________________________________________________________________________
