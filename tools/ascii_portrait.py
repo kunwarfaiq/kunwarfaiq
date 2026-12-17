@@ -1,35 +1,41 @@
 #!/usr/bin/env python3
 """
 Turns a portrait photo into the "hollow" neofetch-style ASCII portraits used in the
-profile card: same size (25 rows x 38 cols) and character style as Andrew6rant's card.
+profile card: same size (25 rows x 38 cols) and character set as Andrew6rant's card.
 
     python tools/ascii_portrait.py path/to/photo.jpg --preview preview.png
 
 Like the reference, there are two portraits:
-  assets/ascii_light.txt  light mode: dark hair/beard = dense @$%, skin is hollow
-  assets/ascii_dark.txt   dark mode:  inverted, lit skin = dense %kjM, hair/beard hollow
+  assets/ascii_light.txt  light mode: dark hair/beard dense, skin hollow, features drawn as lines
+  assets/ascii_dark.txt   dark mode:  inverted, lit skin dense, dark features carved out
 
-today.py puts them into light_mode.svg / dark_mode.svg. You only need to run this
-again if you change the photo. The photo is NOT stored in the repo and GitHub
-Actions never needs it. Hand-editing the .txt files afterwards is fine too.
+How: the background is removed (GrabCut), the photo is turned into an "ink" map
+(tone + facial feature lines + silhouette outline), and for every character cell the
+glyph whose rendered SHAPE best matches that patch is chosen. That keeps eyes, nose
+and mouth recognisable at this tiny size.
 
-Requires (local only, not in CI): opencv-python, numpy, pillow
+today.py puts the .txt files into light_mode.svg / dark_mode.svg. Re-run this only if
+you change the photo. The photo is NOT stored in the repo and GitHub Actions never
+needs it. Hand-editing the .txt files afterwards is fine too.
+
+Requires (local only, not in CI): opencv-python, numpy, pillow, and the Consolas font.
 """
 import argparse
 import os
-import zlib
 
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 ROWS, COLS = 25, 38
-CELL_W, CELL_H = 9.6, 20.0   # Consolas 16px @ 109% size-adjust, 20px line height
+CW, CH = 19, 40                     # cell size at 2x (9.6 x 20 px in the SVG)
+CHARS = " !\"#$%&'*+,-./:;=@BFHLMNTW[\\]^`bdghijklmnprwxy{|}~"   # the reference art's characters
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Density ramps (empty -> dense), several glyphs per level for the hand-made texture
-# of the reference art. Light-mode art leans on @$&, dark-mode art on %kjM, like the reference.
-LIGHT_LEVELS = [" ", "'`.,", ":;!'|", "|!l;'", "|lL|i", "lLF$|", "$l&$T", "$@$&M", "@$@$@", "@@g@$"]
-DARK_LEVELS = [" ", "'`.,", ":;!'|", "|!ij;", "jilk|", "kjlmk[", "%kmHk", "%%M%H", "@%NM@", "@@g@N"]
+PARAMS = {
+    "light": dict(invert=False, edge_w=0.8, blur_s=1.2, mean_w=3.0, tone_lo=0.60, tone_span=0.40, gamma=0.9),
+    "dark": dict(invert=True, edge_w=0.5, blur_s=1.2, mean_w=3.0, tone_lo=0.18, tone_span=0.55, gamma=0.9),
+}
 
 
 def segment(img):
@@ -43,6 +49,7 @@ def segment(img):
     cv2.rectangle(mask, S(200, 700), S(1000, 1088), cv2.GC_PR_FGD, -1)
     cv2.ellipse(mask, S(560, 450), S(100, 170), 0, 0, 360, cv2.GC_FGD, -1)
     cv2.rectangle(mask, S(350, 800), S(850, 1088), cv2.GC_FGD, -1)
+    cv2.setRNGSeed(0)                 # GrabCut is randomised: fix the seed so runs are repeatable
     bgm, fgm = np.zeros((1, 65)), np.zeros((1, 65))
     cv2.grabCut(img, mask, None, bgm, fgm, 8, cv2.GC_INIT_WITH_MASK)
     m = np.where((mask == 1) | (mask == 3), 255, 0).astype(np.uint8)
@@ -54,85 +61,73 @@ def segment(img):
     return np.where(lab == k, 255, 0).astype(np.uint8)
 
 
-def pick(chars, r, c):
-    return chars[zlib.crc32(f"{r},{c}".encode()) % len(chars)]
+def glyphs():
+    font = ImageFont.truetype("consola.ttf", 35)   # 16px * 109% size-adjust, at 2x
+    G = []
+    for ch in CHARS:
+        im = Image.new("L", (CW, CH), 0)
+        ImageDraw.Draw(im).text((0, 3), ch, font=font, fill=255)
+        G.append(np.asarray(im, np.float32) / 255)
+    return np.stack(G)
 
 
-def edge_char(angle, r, c):
-    """Outline glyph chosen by the direction the edge runs."""
-    a = angle % 180
-    if a < 22.5 or a >= 157.5:
-        return pick("||!|", r, c)
-    if a < 67.5:
-        return pick("/r/", r, c)
-    if a < 112.5:
-        return pick(",.,_'`", r, c)
-    return pick("\\\\L", r, c)
-
-
-def prepare(img, mask, crop):
+def to_ascii(img, mask, crop, invert, edge_w, blur_s, mean_w, tone_lo, tone_span, gamma):
     x0, y0, x1, y1 = crop
-    img, mask = img[y0:y1, x0:x1], mask[y0:y1, x0:x1]
-    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    gray = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8)).apply(gray)
-    W, H = int(COLS * CELL_W), int(ROWS * CELL_H)
-    gray = cv2.resize(gray, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-    mask = cv2.resize(mask, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-    return gray, mask
+    W, H = COLS * CW, ROWS * CH
+    g = cv2.cvtColor(img[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY)
+    g = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8)).apply(g)
+    g = cv2.resize(g, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    m = cv2.resize(mask[y0:y1, x0:x1], (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
 
+    # dark ridges = facial feature lines (eyelids, brows, nostrils, lips, jaw)
+    dog = cv2.GaussianBlur(g, (0, 0), 6) - cv2.GaussianBlur(g, (0, 0), 1.6)
+    ridge = np.clip((dog - 0.025) / 0.06, 0, 1)
+    outline = np.clip(cv2.morphologyEx(m, cv2.MORPH_GRADIENT, np.ones((5, 5), np.uint8)), 0, 1)
 
-def to_ascii(gray, mask, invert):
-    """invert=False: dark pixels -> dense (light mode). invert=True: bright -> dense (dark mode)."""
-    levels = DARK_LEVELS if invert else LIGHT_LEVELS
-    blur = cv2.GaussianBlur(gray, (5, 5), 0)
-    gx, gy = cv2.Sobel(blur, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(blur, cv2.CV_32F, 0, 1, ksize=3)
-    mag = np.hypot(gx, gy)
-    mx, my = cv2.Sobel(mask, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(mask, cv2.CV_32F, 0, 1, ksize=3)
+    if invert:   # dark mode: lit skin dense, dark features carved out
+        tone = np.clip((g - tone_lo) / tone_span, 0, 1) ** gamma
+        ink = np.clip(tone - ridge * edge_w, 0, 1)
+    else:        # light mode: dark hair/beard dense, skin hollow, features drawn as lines
+        tone = np.clip((tone_lo - g) / tone_span, 0, 1) ** gamma
+        ink = np.clip(tone + ridge * edge_w, 0, 1)
+    ink = np.clip(ink * (m > 0.5) + outline * 0.6, 0, 1)
+
+    G = glyphs()
+    dens = G.reshape(len(G), -1).mean(1)
+    scale = dens.max()
+    Gb = np.stack([cv2.GaussianBlur(x, (0, 0), blur_s) for x in G]) / scale   # densest glyph ~ 1
+    T = cv2.GaussianBlur(ink, (0, 0), blur_s)
 
     lines = []
     for r in range(ROWS):
         row = ""
         for c in range(COLS):
-            ys, ye = int(r * CELL_H), int((r + 1) * CELL_H)
-            xs, xe = int(c * CELL_W), int((c + 1) * CELL_W)
-            cell = np.s_[ys:ye, xs:xe]
-            cover = mask[cell].mean()
-            if cover < 0.15:                     # background is dropped entirely
+            cell = np.s_[r * CH:(r + 1) * CH, c * CW:(c + 1) * CW]
+            if m[cell].mean() < 0.1:              # background is dropped entirely
                 row += " "
                 continue
-            v = gray[cell].mean()
-            if invert:
-                d = np.clip((v - 0.28) / 0.48, 0, 1) ** 1.1
-            else:
-                d = np.clip((0.60 - v) / 0.42, 0, 1) ** 0.9
-            lvl = int(round(d * (len(levels) - 1)))
-            if cover < 0.7:                      # silhouette outline
-                ang = np.degrees(np.arctan2(my[cell].mean(), mx[cell].mean()))
-                row += edge_char(ang, r, c) if lvl < 6 else pick(levels[min(lvl, 7)], r, c)
-            elif lvl <= 1 and mag[cell].mean() > (0.24 if invert else 0.16):   # feature lines inside hollow areas
-                ang = np.degrees(np.arctan2(gy[cell].mean(), gx[cell].mean()))
-                row += edge_char(ang, r, c)
-            else:
-                row += pick(levels[lvl], r, c)
+            P = T[cell]
+            d = ((Gb - P) ** 2).reshape(len(G), -1).sum(1)          # shape match
+            d += mean_w * P.size * (dens / scale - P.mean()) ** 2   # tone match
+            row += CHARS[int(np.argmin(d))]
         lines.append(row.rstrip())
     return lines
 
 
 def preview(art, path):
-    from PIL import Image, ImageDraw, ImageFont
     try:
         font = ImageFont.truetype("consola.ttf", 16)
     except OSError:
         font = ImageFont.load_default()
-    w, h = int(COLS * CELL_W) + 30, int(ROWS * CELL_H) + 30
+    w, h = int(COLS * 9.6) + 30, ROWS * 20 + 30
     im = Image.new("RGB", (w * 2, h))
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, w, h], fill="#161b22")
     d.rectangle([w, 0, 2 * w, h], fill="#f6f8fa")
     for i, line in enumerate(art["dark"]):
-        d.text((15, 15 + i * CELL_H), line, font=font, fill="#c9d1d9")
+        d.text((15, 15 + i * 20), line, font=font, fill="#c9d1d9")
     for i, line in enumerate(art["light"]):
-        d.text((w + 15, 15 + i * CELL_H), line, font=font, fill="#24292f")
+        d.text((w + 15, 15 + i * 20), line, font=font, fill="#24292f")
     im.save(path)
 
 
@@ -149,12 +144,13 @@ def main():
     if img is None:
         raise SystemExit(f"cannot read {a.photo}")
     s = img.shape[1] / 1088
-    gray, mask = prepare(img, segment(img), [int(v * s) for v in a.crop])
-    art = {"light": to_ascii(gray, mask, invert=False), "dark": to_ascii(gray, mask, invert=True)}
+    mask = segment(img)
+    crop = [int(v * s) for v in a.crop]
+    art = {mode: to_ascii(img, mask, crop, **p) for mode, p in PARAMS.items()}
 
     os.makedirs(a.outdir, exist_ok=True)
     for mode, lines in art.items():
-        with open(os.path.join(a.outdir, f"ascii_{mode}.txt"), "w", encoding="utf-8") as f:
+        with open(os.path.join(a.outdir, f"ascii_{mode}.txt"), "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines) + "\n")
         print(f"--- {mode} ---\n" + "\n".join(lines))
     if a.preview:
